@@ -252,7 +252,7 @@ async function load() {
 // ---------- Tampilan publik ----------
 function render() {
   if (!loaded) return;
-  $('#clock').textContent = '🕌 ' + new Date().toLocaleString('id-ID', { timeZone: 'Asia/Makassar', dateStyle: 'full', timeStyle: 'short' }) + ' WITA';
+  $('#clock').textContent = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Makassar', dateStyle: 'full', timeStyle: 'short' }) + ' WITA';
   const all = db.rooms.map(r => ({ r, s: status(r.id) }));
   $('#filters').innerHTML = [['semua', 'Semua ruangan'], ['ok', 'Tersedia'], ['no', 'Sedang digunakan'], ['soon', 'Akan digunakan']]
     .map(([k, l]) => `<button class="chip ${filter === k ? 'on' : ''}" data-go="${k}">${l} (${all.filter(x => k === 'semua' || x.s.key === k).length})</button>`).join('');
